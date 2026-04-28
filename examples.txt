@@ -1,0 +1,64 @@
+// Basic Math and Variables
+int x = 10
+int y = x * 2 + 5
+print "Y should be 25:"
+print y
+
+// Conditionals
+int age = 22
+int salary = 50000
+
+// Simple if
+if age > 0 {
+    print "Age is positive"
+}
+
+// if-else
+if age >= 18 {
+    print "Adult"
+} else {
+    print "Minor"
+}
+
+// if, else-if, else with logic operators (and, or)
+if age < 13 or age > 65 {
+    print "Non-working age"
+} else if age >= 18 and salary > 30000 {
+    print "Employed adult"
+} else {
+    print "Other stage"
+}
+
+// Blocks and Scoping
+int outer = 1
+{
+    int inner = 2
+    print "Outer plus inner:"
+    print outer + inner
+}
+
+// Arrays and Builtins
+array arr = [1, 2, 3, 4, 5]
+print "Sum of array:"
+print sum(arr)
+print "Length of array:"
+print len(arr)
+
+// Max Window Sum Algorithm
+array vals = [10, -2, 5, 8, -4, 2]
+int k = 3
+print "Max window sum of size 3:"
+print max_window_sum(vals, k)
+
+// Binary Search
+array sorted = [10, 20, 30, 40, 50]
+print "Index of 30:"
+print binary_search(sorted, 30)
+
+// Fibonacci
+print "Fibonacci of 10:"
+print fib(10)
+
+// Even/Odd
+print "Is 10 even?"
+print is_even(10)
