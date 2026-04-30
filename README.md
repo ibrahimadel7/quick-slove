@@ -1,17 +1,22 @@
 # Quick Slove
 
-Quick Slove is a custom mini-compiler and IDE for a domain-specific language designed for clarity and efficiency. It features a full compiler pipeline (Lexical Analysis, Parsing, and Interpretation) paired with a modern PyQt5 GUI.
+Quick Slove is a custom compiler and IDE designed for educational purposes. It implements a full compiler pipeline—from source code to virtual machine execution—providing a transparent look at each stage of compilation.
 
 ## Features
 
-- **Typed Variable Declarations**: Explicitly declare variables with types like `int` and `array`.
-- **Block Scoping**: Support for local scopes using curly braces `{}`.
-- **Control Flow**: Robust `if`, `else if`, and `else` statements with boolean logic (`and`, `or`).
-- **Rich Built-ins**: Includes algorithmic functions like Binary Search and Fibonacci, as well as utility functions for arrays and strings.
+- **Full Compiler Pipeline**:
+  - **Lexical Analysis**: Tokenizes source code.
+  - **Syntactic Analysis**: Generates an Abstract Syntax Tree (AST).
+  - **Semantic Analysis**: Enforces strict type checking and scope rules.
+  - **Optimization**: Performs constant folding to simplify expressions at compile-time.
+  - **Code Generation**: Translates the AST into a custom stack-based assembly.
+  - **Virtual Machine**: Executes the generated assembly instructions in a controlled environment.
 - **Modern IDE**: A dark-themed GUI built with PyQt5, featuring:
   - Real-time syntax highlighting.
-  - Symbolic table view to monitor variable states.
-  - Integrated output console.
+  - Step-by-step visualization tabs for every compilation stage.
+  - Symbol table view to monitor variable states and types.
+  - Integrated output console (VM terminal).
+- **Control Flow & Types**: Robust `if-else` logic, typed variable declarations (`int`, `float`, `string`, `bool`, `array`), and block scoping.
 
 ## Language Syntax
 
@@ -87,9 +92,12 @@ python test_cli.py
 ## Project Structure
 - `lexer.py`: Lexical analysis and tokenization.
 - `parser.py`: Recursive descent parser building the AST.
-- `interpreter.py`: AST visitor that executes the code.
-- `gui.py`: PyQt5-based IDE implementation.
-- `qs_builtins.py`: Implementation of built-in functions.
+- `analyzer.py`: Semantic analyzer for type checking and scoping.
+- `optimizer.py`: Constant folding optimization pass.
+- `codegen.py`: Translates optimized AST into stack-based assembly.
+- `vm.py`: Virtual Machine that executes assembly instructions.
+- `gui.py`: PyQt5-based IDE with pipeline visualization.
+- `qs_builtins.py`: Extended library of algorithmic and system functions.
 - `examples.txt`: Sample code snippets for testing.
 
 ## License
